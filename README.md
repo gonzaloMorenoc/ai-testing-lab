@@ -1,4 +1,4 @@
-# LLM Testing Lab
+# AI Testing Lab
 
 > **763 tests · 20 independent pytest modules · zero API calls needed**
 >

@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: "LLM Testing Lab"
+  name: "AI Testing Lab"
   text: "QA de IA, listo para producción."
   tagline: "20 módulos pytest que cubren todo el ciclo de calidad de un sistema LLM — desde el primer LLMTestCase hasta un caso end-to-end completo con incidente, runbook y postmortem. Sin API key. Sin conexión."
   image:

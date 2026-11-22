@@ -1,7 +1,7 @@
 import { defineConfig } from "vitepress";
 
 export default defineConfig({
-  title: "LLM Testing Lab",
+  title: "AI Testing Lab",
   description:
     "763 tests covering RAG evaluation, LLM-as-judge, red teaming, guardrails, observability and drift monitoring. 20 independent pytest modules. Zero API calls needed.",
   lang: "es-ES",
@@ -15,12 +15,12 @@ export default defineConfig({
 
     // Open Graph
     ["meta", { property: "og:type", content: "website" }],
-    ["meta", { property: "og:site_name", content: "LLM Testing Lab" }],
+    ["meta", { property: "og:site_name", content: "AI Testing Lab" }],
     [
       "meta",
       {
         property: "og:title",
-        content: "LLM Testing Lab — 20 pytest modules for AI quality",
+        content: "AI Testing Lab — 20 pytest modules for AI quality",
       },
     ],
     [
@@ -43,7 +43,7 @@ export default defineConfig({
       "meta",
       {
         name: "twitter:title",
-        content: "LLM Testing Lab — 20 pytest modules for AI quality",
+        content: "AI Testing Lab — 20 pytest modules for AI quality",
       },
     ],
     [
@@ -76,7 +76,7 @@ export default defineConfig({
 
   themeConfig: {
     logo: "/logo.svg",
-    siteTitle: "LLM Testing Lab",
+    siteTitle: "AI Testing Lab",
 
     nav: [
       { text: "Guía", link: "/guia/" },

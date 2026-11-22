@@ -1,6 +1,6 @@
 # ¿Qué es este lab?
 
-LLM Testing Lab es un laboratorio práctico de evaluación y testing de sistemas de inteligencia artificial. Está organizado en 14 módulos independientes, cada uno enfocado en una técnica concreta.
+AI Testing Lab es un laboratorio práctico de evaluación y testing de sistemas de inteligencia artificial. Está organizado en 20 módulos independientes, cada uno enfocado en una técnica concreta.
 
 ## El problema que resuelve
 

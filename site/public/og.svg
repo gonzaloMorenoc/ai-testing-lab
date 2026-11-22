@@ -36,7 +36,7 @@
   <text x="90" y="98" text-anchor="middle" font-family="monospace" font-size="22" font-weight="bold" fill="#22c55e">⚗</text>
 
   <!-- Title -->
-  <text x="148" y="76" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="42" font-weight="800" fill="#f0fdf4" letter-spacing="-1">LLM Testing Lab</text>
+  <text x="148" y="76" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="42" font-weight="800" fill="#f0fdf4" letter-spacing="-1">AI Testing Lab</text>
   <text x="148" y="110" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="19" fill="#86efac" letter-spacing="0.5">pytest · RAG · red teaming · guardrails · observability · drift</text>
 
   <!-- Divider -->
