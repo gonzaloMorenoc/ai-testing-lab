@@ -40,7 +40,7 @@ GATES: dict[Stage, dict[str, float]] = {
     },
     Stage.CANARY_1_PCT: {
         "faithfulness_min": 0.85,
-        "auto_rollback_below": 0.80,
+        "faithfulness_below": 0.80,
     },
 }
 

@@ -8,8 +8,8 @@ aside: false
 Cada uno aísla un concepto y se ejecuta solo. No hay orden obligatorio: entra por la familia que necesites y sigue el hilo desde ahí.
 
 <div class="mod-resumen">
-  <div><strong>771</strong><span>tests</span></div>
-  <div><strong>1,6 s</strong><span>la suite entera</span></div>
+  <div><strong>771</strong><span>tests rápidos</span></div>
+  <div><strong>20</strong><span>módulos</span></div>
   <div><strong>97 %</strong><span>cobertura</span></div>
   <div><strong>0</strong><span>API keys</span></div>
 </div>

@@ -7,7 +7,7 @@ hero:
   tagline: "20 módulos pytest que cubren todo el ciclo de calidad de un sistema LLM — desde el primer LLMTestCase hasta un caso end-to-end completo con incidente, runbook y postmortem. Sin API key. Sin conexión."
   image:
     src: /demo.svg
-    alt: "763 tests pasando en 1.6s"
+    alt: "Ejemplo de ejecución con pytest"
   actions:
     - theme: brand
       text: Empezar
@@ -46,7 +46,7 @@ features:
       width: 24
       height: 24
     title: Sin llamadas a APIs
-    details: Todos los tests rápidos usan mocks deterministas — word overlap, embeddings con hashlib, AST-safe eval. La suite completa de 763 tests corre en 1.6 segundos sin conexión.
+    details: Todos los tests rápidos usan mocks deterministas — word overlap, embeddings con hashlib, AST-safe eval. La suite rápida funciona sin claves de API.
 
   - icon:
       src: /icons/boxes.svg
@@ -63,26 +63,28 @@ features:
     details: Si sabes pytest, ya sabes ejecutar esto. Sin frameworks propietarios, sin CLIs especiales, sin lock-in. Solo pytest y las librerías open-source que ya conoces.
 ---
 
-<div class="hero-badge">2.ª edición · 20 módulos · 763 tests · 1,6 s</div>
+<div class="hero-badge">2.ª edición · 20 módulos · suite rápida sin claves de API</div>
 
 ## Quickstart
 
-Clona, instala y ejecuta la suite completa en menos de un minuto:
+Usa Python 3.11 o 3.12 y uv para reproducir la selección de CI.
 
 ```bash
 git clone https://github.com/gonzaloMorenoc/ai-testing-lab.git
 cd ai-testing-lab
-pip install deepeval pytest pytest-cov numpy
-pytest modules/ -m "not slow and not redteam" -q
+uv sync --extra ci --no-install-project
+uv run --no-project pytest modules/ -m "not slow and not redteam" -q
 ```
 
 Resultado esperado:
 
 ```text
-763 passed, 1 skipped in 1.6s
+771 passed, 1 skipped, 12 deselected
 ```
 
-Sin API key. Sin cuenta de pago. Sin conexión a internet.
+El filtro excluye los casos slow y redteam. El módulo 11 requiere Playwright y se omite en el entorno de CI.
+
+La instalación descarga dependencias. Las pruebas rápidas no necesitan una clave de API.
 
 ## Por dónde entrar
 

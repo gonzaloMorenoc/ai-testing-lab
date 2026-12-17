@@ -3,39 +3,41 @@
 ## Requisitos
 
 - Python 3.11 o 3.12
-- pip o uv
+- uv
 
-## Instalación mínima
+## Instalación de la suite rápida
 
-Para ejecutar los tests rápidos de cualquier módulo sin API key:
+Con uv y Python 3.11 o 3.12 puedes instalar las dependencias de CI.
 
 ```bash
 git clone https://github.com/gonzaloMorenoc/ai-testing-lab.git
 cd ai-testing-lab
-pip install deepeval pytest pytest-cov numpy
+uv sync --extra ci --no-install-project
 ```
 
 ## Verificar que funciona
 
 ```bash
-pytest modules/01-primer-eval/tests/ -m "not slow" -q
+uv run --no-project pytest modules/01-primer-eval/tests/ -m "not slow" -q
 ```
 
 Resultado esperado:
 
 ```
-........ 8 passed in 0.12s
+49 passed, 1 deselected
 ```
 
-## Ejecutar la suite completa
+## Ejecutar la suite rápida
 
 ```bash
-pytest modules/ -m "not slow and not redteam" -q
+uv run --no-project pytest modules/ -m "not slow and not redteam" -q
 ```
 
 ```
-142 passed, 1 skipped in 0.16s
+771 passed, 1 skipped, 12 deselected
 ```
+
+El filtro excluye los casos slow y redteam. El módulo 11 requiere Playwright y se omite en el entorno de CI.
 
 ## Tests con llamadas LLM reales
 
@@ -43,7 +45,7 @@ Los tests marcados con `@pytest.mark.slow` usan un modelo real. Se recomienda Gr
 
 ```bash
 export GROQ_API_KEY=tu_clave_aqui
-pytest modules/ -m "slow" -q
+uv run --no-project pytest modules/ -m "slow" -q
 ```
 
 Consigue tu API key gratuita en [console.groq.com](https://console.groq.com).
@@ -59,8 +61,8 @@ Incluye Python 3.12, todas las dependencias de desarrollo y los hooks de pre-com
 Para contribuir al proyecto o ejecutar el linter:
 
 ```bash
-pip install -e ".[dev]"
-pre-commit install
+uv sync --extra ci --extra dev --no-install-project
+uv run --no-project pre-commit install
 ```
 
 Esto instala `ruff`, `mypy`, `pytest` y configura los hooks automáticos de lint y formato.

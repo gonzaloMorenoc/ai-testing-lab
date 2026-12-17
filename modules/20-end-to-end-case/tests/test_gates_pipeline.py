@@ -78,8 +78,16 @@ class TestPreStagingGate:
 
 
 class TestCanaryGate:
-    def test_auto_rollback_when_below_threshold(self):
-        result = evaluate_stage(Stage.CANARY_1_PCT, {"faithfulness": 0.75, "auto_rollback": 0.75})
-        assert not result.passed
-        # Mensaje específico de auto-rollback
-        assert any("auto_rollback" in g or "faithfulness" in g for g in result.failed_gates)
+    def test_canary_distinguishes_rollback_block_and_pass(self):
+        def evaluate(score):
+            return evaluate_stage(Stage.CANARY_1_PCT, {"faithfulness": score})
+
+        rollback = evaluate(0.79)
+        assert not rollback.passed
+        assert "faithfulness_auto_rollback" in rollback.failed_gates
+
+        blocked = evaluate(0.80)
+        assert not blocked.passed
+        assert "faithfulness_auto_rollback" not in blocked.failed_gates
+
+        assert evaluate(0.85).passed
